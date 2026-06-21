@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Brown | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+    <!-- Background Decor for Modern Look -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <header class="navbar admin-navbar">
+        <div class="logo">
+            <i class="ph-fill ph-coffee" style="color: var(--coffee-primary);"></i> Brew & Brown 
+            <span class="admin-badge">Admin</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="back-link"><i class="ph ph-arrow-left"></i> กลับหน้าหลัก</a>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+        <div class="admin-header-glass">
+            <div class="header-title">
+                <h2><i class="ph-duotone ph-calendar-check"></i> จัดการคิวจองโต๊ะ</h2>
+                <p>ดูและอัปเดตสถานะการจองของลูกค้าทั้งหมดแบบ Real-time</p>
+            </div>
+            <div class="date-filter modern-input">
+                <i class="ph ph-calendar-blank"></i>
+                <input type="date" id="filterDate" title="เลือกวันที่">
+            </div>
+        </div>
+
+        <!-- Dashboard Stats Widgets -->
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon" style="color: #3182CE; background: #EBF4FF;"><i class="ph-fill ph-calendar-check"></i></div>
+                <div class="stat-info">
+                    <p>คิวจองทั้งหมด</p>
+                    <h3 id="statTotal">0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: #D69E2E; background: #FEFCBF;"><i class="ph-fill ph-clock-countdown"></i></div>
+                <div class="stat-info">
+                    <p>รอเช็คอิน</p>
+                    <h3 id="statPending">0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: #38A169; background: #F0FFF4;"><i class="ph-fill ph-check-circle"></i></div>
+                <div class="stat-info">
+                    <p>ลูกค้ามาถึงแล้ว</p>
+                    <h3 id="statArrived">0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: #E53E3E; background: #FFF5F5;"><i class="ph-fill ph-x-circle"></i></div>
+                <div class="stat-info">
+                    <p>ยกเลิก/ไม่มา</p>
+                    <h3 id="statCancelled">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div id="bookingsGrid" class="bookings-grid">
+            <!-- Data will be populated by JS -->
+        </div>
+    </main>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
